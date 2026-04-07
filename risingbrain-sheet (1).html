@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>RisingBrain – RB Sheet for DSA Mastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f8;--white:#fff;--border:#e4e4ec;--border2:#d0d0de;
+  --text:#18181f;--text2:#6b6b80;--text3:#9999b3;
+  --accent:#6c47ff;--accent-bg:#f0ecff;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-br:#bbf7d0;
+  --orange:#ea580c;--orange-bg:#fff7ed;--orange-br:#fed7aa;
+  --red:#dc2626;--red-bg:#fef2f2;--red-br:#fecaca;
+  --r:10px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+
+/* NAV */
+nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:56px;position:sticky;top:0;z-index:300}
+.nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo-box{width:30px;height:30px;background:linear-gradient(135deg,#6c47ff,#a78bfa);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px;font-family:'Space Mono',monospace;flex-shrink:0}
+.logo-txt{font-weight:700;font-size:15px;color:var(--text)}
+.logo-txt span{color:var(--accent)}
+.nav-tabs{display:flex;gap:2px}
+.ntab{padding:5px 14px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:none;background:transparent;color:var(--text2);font-family:'Inter',sans-serif;transition:all .15s}
+.ntab:hover{background:var(--bg);color:var(--text)}
+.ntab.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+.nav-r{display:flex;gap:8px;align-items:center}
+.btn-o{background:var(--white);border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:500;padding:6px 16px;border-radius:7px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-o:hover{border-color:var(--accent);color:var(--accent)}
+.btn-p{background:var(--accent);border:none;color:#fff;font-size:13px;font-weight:600;padding:6px 16px;border-radius:7px;cursor:pointer;font-family:'Inter',sans-serif}
+.btn-p:hover{background:#5a38e0}
+
+/* HERO */
+.hero{background:var(--white);border-bottom:1px solid var(--border);text-align:center;padding:36px 28px 28px}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:-.5px;margin-bottom:6px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--text2);font-size:14px}
+
+/* FILTER BAR */
+.fbar{background:var(--white);border-bottom:1px solid var(--border);padding:10px 28px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:56px;z-index:200}
+.sw{display:flex;align-items:center;gap:7px;background:var(--bg);border:1px solid var(--border2);border-radius:7px;padding:6px 11px;min-width:220px;transition:border-color .15s}
+.sw:focus-within{border-color:var(--accent);background:var(--white)}
+.sw svg{color:var(--text3);flex-shrink:0}
+.sw input{background:none;border:none;outline:none;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);width:100%}
+.sw input::placeholder{color:var(--text3)}
+.kbd{font-family:'Space Mono',monospace;font-size:10px;color:var(--text3);background:var(--border);border-radius:3px;padding:1px 5px}
+.fsel{background:var(--bg);border:1px solid var(--border2);color:var(--text2);font-family:'Inter',sans-serif;font-size:13px;padding:6px 11px;border-radius:7px;cursor:pointer;outline:none;transition:border-color .15s}
+.fsel:hover,.fsel:focus{border-color:var(--accent);color:var(--text)}
+.fbar-r{margin-left:auto;font-size:13px;color:var(--text2)}
+.fbar-r strong{color:var(--accent)}
+
+/* MAIN */
+.main{max-width:1060px;margin:0 auto;padding:24px 20px 80px}
+
+/* MOTIVATION BANNER */
+.motiv{background:linear-gradient(135deg,#6c47ff 0%,#a78bfa 100%);border-radius:var(--r);padding:18px 24px;margin-bottom:20px;color:#fff;display:flex;align-items:center;gap:16px}
+.motiv-icon{font-size:28px;flex-shrink:0}
+.motiv h3{font-size:15px;font-weight:700;margin-bottom:3px}
+.motiv p{font-size:13px;opacity:.88}
+
+/* OVERVIEW */
+.ov{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:18px 24px;margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ov-m{flex:1;min-width:180px}
+.ov-nums{display:flex;align-items:baseline;gap:4px;margin-bottom:7px}
+.ov-big{font-size:24px;font-weight:700;color:var(--accent);font-family:'Space Mono',monospace}
+.ov-sl{font-size:15px;color:var(--text3)}
+.ov-tot{font-size:15px;font-weight:600;color:var(--text2)}
+.ov-track{background:var(--border);border-radius:4px;height:7px;overflow:hidden}
+.ov-fill{height:100%;background:linear-gradient(90deg,var(--accent),#a78bfa);border-radius:4px;transition:width .4s}
+.ov-pct{font-size:12px;color:var(--text3);margin-top:5px}
+.ov-div{width:1px;height:36px;background:var(--border);flex-shrink:0}
+.ov-s{text-align:center}
+.ov-n{font-size:20px;font-weight:700;font-family:'Space Mono',monospace;line-height:1}
+.ov-sub{font-size:11px;color:var(--text3);margin-top:2px}
+.ov-l{font-size:11px;color:var(--text3);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+
+/* TOPIC SECTION */
+.ts{margin-bottom:12px}
+.th{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:background .12s;user-select:none}
+.th:hover{background:#fafafa}
+.ts.open .th{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.t-ico{width:34px;height:34px;border-radius:8px;background:var(--accent-bg);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.t-info{flex:1;min-width:0}
+.t-title{font-size:14px;font-weight:700;color:var(--text)}
+.t-desc{font-size:12px;color:var(--text2);margin-top:1px}
+.t-r{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.t-prog{display:flex;align-items:center;gap:7px}
+.t-prog-txt{font-size:12px;font-family:'Space Mono',monospace;color:var(--text3);white-space:nowrap}
+.t-pbar{width:90px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.t-pfill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.chev{color:var(--text3);transition:transform .2s;flex-shrink:0}
+.ts.open .chev{transform:rotate(180deg)}
+.stw{border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden;display:none}
+.ts.open .stw{display:block}
+
+/* SUBTOPIC ROW */
+.sr{background:var(--white);border-bottom:1px solid var(--border)}
+.sr:last-child{border-bottom:none}
+.sh{display:flex;align-items:center;gap:10px;padding:12px 20px;cursor:pointer;transition:background .12s;border-left:3px solid transparent}
+.sh:hover{background:#fafafa}
+.sr.open .sh{border-left-color:var(--accent)}
+.s-chev{color:var(--text3);transition:transform .2s;flex-shrink:0}
+.sr.open .s-chev{transform:rotate(90deg);color:var(--accent)}
+.s-info{flex:1;min-width:0}
+.s-title{font-size:13px;font-weight:600;color:var(--text)}
+.s-desc{font-size:12px;color:var(--text2);margin-top:1px}
+.s-r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.s-ptxt{font-size:12px;font-family:'Space Mono',monospace;color:var(--text3);white-space:nowrap}
+.s-pbar{width:80px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.s-pfill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+.pc{display:none;background:var(--bg)}
+.sr.open .pc{display:block}
+
+/* PROBLEM ROW */
+.pr{display:flex;align-items:center;gap:12px;padding:13px 24px 13px 36px;background:var(--white);border-top:1px solid var(--border);transition:background .1s}
+.pr:hover{background:#fafafa}
+.cb{width:17px;height:17px;border:1.5px solid var(--border2);border-radius:4px;background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .12s}
+.cb.chk{background:var(--green);border-color:var(--green)}
+.cb.chk::after{content:'✓';color:#fff;font-size:10px;font-weight:700;line-height:1}
+.pi{flex:1;min-width:0}
+.pn{font-size:14px;font-weight:500;color:var(--text);transition:color .12s}
+.pn.sol{text-decoration:line-through;color:var(--text3)}
+.pcos{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.cot{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text2)}
+.col{width:15px;height:15px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#fff;flex-shrink:0;font-family:'Space Mono',monospace}
+.cosep{color:var(--border2);font-size:10px}
+.db{font-size:12px;font-weight:500;padding:3px 12px;border-radius:6px;border:1.5px solid;flex-shrink:0}
+.de{color:var(--green);background:var(--green-bg);border-color:var(--green-br)}
+.dm{color:var(--orange);background:var(--orange-bg);border-color:var(--orange-br)}
+.dh{color:var(--red);background:var(--red-bg);border-color:var(--red-br)}
+.acts{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.ab{width:29px;height:29px;border-radius:7px;border:1px solid var(--border);background:var(--white);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .12s;color:var(--text3);text-decoration:none;flex-shrink:0}
+.ab:hover{background:var(--bg);border-color:var(--border2)}
+.ab.agfg:hover{color:#2f8d46;border-color:#2f8d46}
+.ab.ayt:hover{color:#ff0000;border-color:#ff0000}
+.ab.alc:hover{color:#f89f1b;border-color:#f89f1b}
+.ab.abk.bked{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}
+.ab svg{width:14px;height:14px}
+
+/* LM100 — flat topic cards */
+.lm-header{margin-bottom:20px}
+.lm-header h2{font-size:20px;font-weight:700;letter-spacing:-.3px;margin-bottom:4px}
+.lm-header p{color:var(--text2);font-size:14px}
+.lm-topic{margin-bottom:10px}
+.lm-th{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:14px 20px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:background .12s}
+.lm-th:hover{background:#fafafa}
+.lm-topic.open .lm-th{border-bottom-left-radius:0;border-bottom-right-radius:0}
+.lm-topic.open .chev{transform:rotate(180deg)}
+.lm-body{border:1px solid var(--border);border-top:none;border-radius:0 0 var(--r) var(--r);overflow:hidden;display:none;background:var(--white)}
+.lm-topic.open .lm-body{display:block}
+
+/* FOOTER */
+footer{background:var(--white);border-top:1px solid var(--border);padding:36px 28px 20px}
+.fi{max-width:1060px;margin:0 auto}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:28px}
+.fb p{color:var(--text2);font-size:13px;margin-top:8px;line-height:1.6;max-width:260px}
+.fc h4{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px}
+.fc a{display:block;color:var(--text2);font-size:13px;text-decoration:none;margin-bottom:7px;transition:color .12s}
+.fc a:hover{color:var(--accent)}
+.fbot{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.fbot p{color:var(--text3);font-size:12px}
+.flinks{display:flex;gap:14px}
+.flinks a{color:var(--text3);font-size:12px;text-decoration:none}
+.flinks a:hover{color:var(--text2)}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+@media(max-width:680px){
+  .fg{grid-template-columns:1fr}.pcos{display:none}
+  nav{padding:0 16px}.main{padding:16px 12px 60px}
+  .fbar{padding:8px 14px}.hero{padding:24px 16px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-box">RB</div>
+    <span class="logo-txt">Rising<span>Brain</span></span>
+  </a>
+  <div class="nav-tabs">
+    <button class="ntab active" id="tab-pw" onclick="switchSheet('pattern',this)">Pattern-Wise</button>
+    <button class="ntab" id="tab-lm" onclick="switchSheet('lastminute',this)">Last Minute 100</button>
+  </div>
+  <div class="nav-r">
+    <button class="btn-o">Sign In</button>
+    <button class="btn-p">Get Started</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>RB Sheet for <em>DSA Mastery</em></h1>
+  <p>Track your journey to cracking the coding interview.</p>
+</div>
+
+<div class="fbar">
+  <div class="sw">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" id="searchInput" placeholder="Search problems…" oninput="applyFilters()"/>
+    <span class="kbd">⌘K</span>
+  </div>
+  <select class="fsel" id="diffFilter" onchange="applyFilters()">
+    <option value="">Difficulty</option>
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+  <select class="fsel" id="topicFilter" onchange="jumpTopic()">
+    <option value="">Topic</option>
+  </select>
+  <div class="fbar-r">Solved: <strong id="hdr-s">0</strong> / <span id="hdr-t">0</span></div>
+</div>
+
+<main class="main" id="main">
+  <div id="motiv-banner" class="motiv" style="display:none">
+    <div class="motiv-icon">🔥</div>
+    <div>
+      <h3 id="motiv-title">Keep pushing!</h3>
+      <p>You're building mastery one problem at a time. Keep the momentum going!</p>
+    </div>
+  </div>
+  <div class="ov">
+    <div class="ov-m">
+      <div class="ov-nums">
+        <span class="ov-big" id="ov-s">0</span>
+        <span class="ov-sl"> / </span>
+        <span class="ov-tot" id="ov-t">0</span>
+      </div>
+      <div class="ov-track"><div class="ov-fill" id="ov-bar" style="width:0%"></div></div>
+      <div class="ov-pct" id="ov-pct">0%</div>
+    </div>
+    <div class="ov-div"></div>
+    <div class="ov-s"><div class="ov-n" style="color:var(--green)" id="ov-easy">0</div><div class="ov-sub" id="ov-easy-sub">/ 0</div><div class="ov-l">Easy</div></div>
+    <div class="ov-s"><div class="ov-n" style="color:var(--orange)" id="ov-med">0</div><div class="ov-sub" id="ov-med-sub">/ 0</div><div class="ov-l">Medium</div></div>
+    <div class="ov-s"><div class="ov-n" style="color:var(--red)" id="ov-hard">0</div><div class="ov-sub" id="ov-hard-sub">/ 0</div><div class="ov-l">Hard</div></div>
+    <div class="ov-div"></div>
+    <div class="ov-s"><div class="ov-n" style="color:var(--accent)" id="ov-bk">0</div><div class="ov-l">Bookmarked</div></div>
+    <div class="ov-s"><div class="ov-n" style="color:var(--text)" id="ov-streak">0</div><div class="ov-l">Streak 🔥</div></div>
+  </div>
+  <div id="sw"></div>
+</main>
+
+<footer>
+  <div class="fi">
+    <div class="fg">
+      <div class="fb">
+        <a href="#" class="nav-logo">
+          <div class="logo-box" style="width:26px;height:26px;font-size:11px">RB</div>
+          <span class="logo-txt" style="font-size:14px">Rising<span>Brain</span></span>
+        </a>
+        <p>Master data structures and algorithms with curated problem sheets. Track your progress and ace technical interviews.</p>
+      </div>
+      <div class="fc">
+        <h4>Quick Links</h4>
+        <a href="#">Problem Sheets</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+      <div class="fc">
+        <h4>Resources</h4>
+        <a href="#">LeetCode</a>
+        <a href="#">GeeksforGeeks</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <p>© 2026 Rising Brain. All rights reserved.</p>
+      <div class="flinks"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── COMPANY DATA ── */
+const CO={
+  amazon:{n:'Amazon',c:'#ff9900',l:'a'},google:{n:'Google',c:'#4285f4',l:'G'},
+  meta:{n:'Meta',c:'#0866ff',l:'f'},microsoft:{n:'Microsoft',c:'#00a4ef',l:'M'},
+  apple:{n:'Apple',c:'#666',l:''},goldman:{n:'Goldman Sachs',c:'#1b3d6f',l:'GS'},
+  morgan:{n:'Morgan Stanley',c:'#003087',l:'MS'},adobe:{n:'Adobe',c:'#fa0f00',l:'Ae'},
+  flipkart:{n:'Flipkart',c:'#2874f0',l:'F'},swiggy:{n:'Swiggy',c:'#fc8019',l:'S'},
+  deshaw:{n:'DE Shaw',c:'#333',l:'D'},sumo:{n:'Sumo Logic',c:'#0082c8',l:'SL'},
+  oracle:{n:'Oracle',c:'#f80000',l:'O'},uber:{n:'Uber',c:'#000',l:'U'},
+  linkedin:{n:'LinkedIn',c:'#0077b5',l:'in'},netflix:{n:'Netflix',c:'#e50914',l:'N'},
+  twitter:{n:'Twitter',c:'#1da1f2',l:'T'},airbnb:{n:'Airbnb',c:'#ff5a5f',l:'A'},
+  walmart:{n:'Walmart',c:'#0071ce',l:'W'},samsung:{n:'Samsung',c:'#1428a0',l:'S'},
+};
+
+/* ── SVG ICONS ── */
+const I_GFG=`<svg viewBox="0 0 24 24" fill="currentColor"><text x="2" y="18" font-size="16" font-weight="900" font-family="Georgia,serif">G</text></svg>`;
+const I_YT=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7s-.3-2-1.2-2.7c-1.1-1.2-2.4-1.2-3-1.3C16.2 3 12 3 12 3s-4.2 0-6.8.1c-.6 0-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2 .3 4.1.3 4.1s.3 2 1.2 2.7c1.1 1.2 2.6 1.1 3.3 1.2C7.2 21.3 12 21.3 12 21.3s4.2 0 6.8-.2c.6 0 1.9-.1 3-1.3.9-.7 1.2-2.7 1.2-2.7s.3-2.1.3-4.1v-2C23.3 9.1 23 7 23 7zM9.7 14.8V8.6l6.5 3.1-6.5 3.1z"/></svg>`;
+const I_NOTE=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+const I_LC=`<svg viewBox="0 0 50 60" fill="currentColor"><path d="M36.7 36.8H24.9c-1 0-1.9-.9-1.9-1.9s.9-1.9 1.9-1.9h11.8c1 0 1.9.9 1.9 1.9s-.9 1.9-1.9 1.9zm-5.3-9.9-7.4-7.4c-.7-.7-.7-1.9 0-2.6.7-.7 1.9-.7 2.6 0l7.4 7.4c.7.7.7 1.9 0 2.6-.7.7-1.9.7-2.6 0z" opacity=".9"/></svg>`;
+const I_BK=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+const I_BKF=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`;
+
+/* ── PATTERN-WISE DATA ── */
+const PW_DATA=[
+ {id:'array',icon:'🗃️',title:'Array',desc:'Fundamental collection of elements stored at contiguous memory locations.',subtopics:[
+  {title:'Two-Pointer',desc:'Use two indices that move towards or away from each other to reduce redundant comparisons.',problems:[
+   {n:'Two Sum II - Input Array Is Sorted',d:'medium',co:['amazon','google','goldman']},
+   {n:'3Sum',d:'medium',co:['meta','microsoft','morgan']},
+   {n:'Sort Colors',d:'medium',co:['microsoft','flipkart','adobe']},
+   {n:'Move Zeroes',d:'easy',co:['amazon','google','swiggy']},
+   {n:'Container With Most Water',d:'medium',co:['amazon','apple','deshaw']},
+   {n:'Trapping Rain Water',d:'hard',co:['google','goldman','sumo']},
+  ]},
+  {title:'Sliding Window',desc:'Maintain a window of fixed size or expand/shrink it to satisfy a condition.',problems:[
+   {n:'Maximum Average Subarray I',d:'easy',co:['amazon','google']},
+   {n:'Longest Subarray of 1s After Deleting One Element',d:'medium',co:['microsoft','meta']},
+   {n:'Fruit Into Baskets',d:'medium',co:['google','amazon']},
+   {n:'Minimum Size Subarray Sum',d:'medium',co:['amazon','microsoft']},
+   {n:'Max Consecutive Ones III',d:'medium',co:['google','meta']},
+   {n:'Subarray Product Less Than K',d:'medium',co:['amazon','apple']},
+   {n:'Sliding Window Maximum',d:'hard',co:['amazon','google','meta']},
+   {n:'Minimum Window Substring',d:'hard',co:['amazon','microsoft','meta']},
+  ]},
+  {title:'Prefix Sum',desc:'Precompute cumulative sums so any subarray or range sum can be answered in O(1).',problems:[
+   {n:'Running Sum of 1d Array',d:'easy',co:['amazon']},
+   {n:'Range Sum Query - Immutable',d:'easy',co:['amazon','google']},
+   {n:'Subarray Sum Equals K',d:'medium',co:['meta','amazon','google']},
+   {n:'Product of Array Except Self',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Find Pivot Index',d:'easy',co:['amazon']},
+   {n:'Contiguous Array',d:'medium',co:['amazon','meta']},
+  ]},
+  {title:"Kadane's Algorithm",desc:'Track the best subarray sum ending at each index and update the global maximum.',problems:[
+   {n:'Maximum Subarray',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Maximum Sum Circular Subarray',d:'medium',co:['google','meta']},
+   {n:'Best Time to Buy and Sell Stock',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Maximum Product Subarray',d:'medium',co:['amazon','microsoft']},
+   {n:'K-Concatenation Maximum Sum',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'strings',icon:'🔤',title:'Strings',desc:'Sequence of characters and common string manipulation patterns.',subtopics:[
+  {title:'Two-Pointer (Palindrome)',desc:'Compare characters from both ends and move inward until the condition fails.',problems:[
+   {n:'Valid Palindrome',d:'easy',co:['microsoft','amazon']},
+   {n:'Palindromic Substrings',d:'medium',co:['amazon','google']},
+   {n:'Longest Palindromic Substring',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Valid Palindrome II',d:'easy',co:['meta','amazon']},
+   {n:'Minimum Insertions to Make String Palindrome',d:'hard',co:['google']},
+  ]},
+  {title:'Sliding Window (String)',desc:'Maintain a moving window and adjust its size to satisfy character constraints.',problems:[
+   {n:'Longest Substring Without Repeating Characters',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Minimum Window Substring',d:'hard',co:['amazon','microsoft','meta']},
+   {n:'Permutation in String',d:'medium',co:['amazon','microsoft']},
+   {n:'Find All Anagrams in a String',d:'medium',co:['amazon','meta']},
+   {n:'Longest Repeating Character Replacement',d:'medium',co:['google','amazon']},
+   {n:'Minimum Flips to Make Binary String Alternating',d:'medium',co:['google']},
+   {n:'Sliding Window Maximum',d:'hard',co:['amazon','microsoft']},
+  ]},
+ ]},
+ {id:'bsearch',icon:'🔍',title:'Binary Search',desc:'Efficient search algorithm that divides the search interval in half.',subtopics:[
+  {title:'Classic Binary Search',desc:'Divide-and-conquer → narrow search space in sorted array.',problems:[
+   {n:'Binary Search',d:'easy',co:['amazon','google']},
+   {n:'Search a 2D Matrix',d:'medium',co:['amazon','microsoft']},
+   {n:'Guess Number Higher or Lower',d:'easy',co:['amazon']},
+   {n:'First Bad Version',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Find Minimum in Rotated Sorted Array',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Search in Rotated Sorted Array',d:'medium',co:['amazon','microsoft','meta']},
+  ]},
+  {title:'Lower / Upper Bound',desc:'Find first/last occurrence or smallest/largest index satisfying a condition.',problems:[
+   {n:'Find First and Last Position of Element in Sorted Array',d:'medium',co:['google','amazon']},
+   {n:'Sqrt(x)',d:'easy',co:['amazon','microsoft']},
+   {n:'Count Negative Numbers in a Sorted Matrix',d:'easy',co:['amazon']},
+   {n:'Koko Eating Bananas',d:'medium',co:['amazon','google']},
+   {n:'Time Based Key-Value Store',d:'medium',co:['google','amazon']},
+  ]},
+  {title:'Binary Search on Answers',desc:'Treat answer space as sorted → binary search to find minimum/maximum feasible value.',problems:[
+   {n:'Koko Eating Bananas',d:'medium',co:['amazon','google']},
+   {n:'Minimum Number of Days to Make m Bouquets',d:'medium',co:['amazon']},
+   {n:'Split Array Largest Sum',d:'hard',co:['google','microsoft']},
+   {n:'Capacity To Ship Packages Within D Days',d:'medium',co:['amazon','microsoft']},
+   {n:'Find the Smallest Divisor Given a Threshold',d:'medium',co:['amazon']},
+   {n:'Maximize Minimum of Array After K Operations',d:'medium',co:['google']},
+   {n:'Minimum Time to Complete Trips',d:'medium',co:['amazon']},
+   {n:'Median of Two Sorted Arrays',d:'hard',co:['amazon','google','meta']},
+  ]},
+  {title:'Search in 2D Matrix',desc:'Apply binary search row-wise / column-wise or flattened array.',problems:[
+   {n:'Search a 2D Matrix',d:'medium',co:['amazon','microsoft']},
+   {n:'Search a 2D Matrix II',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Find a Peak Element II',d:'medium',co:['google']},
+   {n:'Count Negative Numbers in a Sorted Matrix',d:'easy',co:['amazon']},
+  ]},
+ ]},
+ {id:'stack',icon:'📚',title:'Stack',desc:'LIFO (Last In First Out) data structure patterns.',subtopics:[
+  {title:'Monotonic Stack',desc:'Maintain a monotonic stack to find next/prev greater/smaller.',problems:[
+   {n:'Daily Temperatures',d:'medium',co:['amazon','google']},
+   {n:'Next Greater Element I',d:'easy',co:['amazon']},
+   {n:'Largest Rectangle in Histogram',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Next Greater Element II',d:'medium',co:['amazon']},
+   {n:'Sum of Subarray Minimums',d:'medium',co:['amazon','google']},
+   {n:'132 Pattern',d:'medium',co:['amazon']},
+   {n:'Online Stock Span',d:'medium',co:['amazon','microsoft']},
+  ]},
+  {title:'Expression Evaluation',desc:'Use two stacks or postfix evaluation to handle numbers and operators efficiently.',problems:[
+   {n:'Basic Calculator',d:'hard',co:['amazon','google']},
+   {n:'Basic Calculator II',d:'medium',co:['amazon','microsoft']},
+   {n:'Evaluate Reverse Polish Notation',d:'medium',co:['amazon','google']},
+   {n:'Decode String',d:'medium',co:['amazon','google','microsoft']},
+   {n:'Remove K Digits',d:'medium',co:['amazon','google']},
+   {n:'Asteroid Collision',d:'medium',co:['amazon','google']},
+   {n:'Score of Parentheses',d:'medium',co:['google']},
+   {n:'Expression Add Operators',d:'hard',co:['amazon','meta']},
+   {n:'Mini Parser',d:'medium',co:['google']},
+   {n:'Build an Array With Stack Operations',d:'medium',co:['amazon']},
+  ]},
+  {title:'Stack Simulation / Undo',desc:'Simulate operations using a stack.',problems:[
+   {n:'Backspace String Compare',d:'easy',co:['amazon','google']},
+   {n:'Remove All Adjacent Duplicates In String',d:'easy',co:['amazon']},
+   {n:'Remove All Adjacent Duplicates in String II',d:'medium',co:['amazon','google']},
+   {n:'Crawler Log Folder',d:'easy',co:['amazon']},
+  ]},
+  {title:'Parenthesis & Scoring',desc:'Push opening symbols and validate closing ones.',problems:[
+   {n:'Valid Parentheses',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Minimum Add to Make Parentheses Valid',d:'medium',co:['amazon','google']},
+   {n:'Score of Parentheses',d:'medium',co:['google']},
+   {n:'Minimum Remove to Make Valid Parentheses',d:'medium',co:['meta','amazon']},
+  ]},
+  {title:'Stack-Based Design',desc:'Use two stacks to implement another data structure or maintain extra info.',problems:[
+   {n:'Min Stack',d:'medium',co:['amazon','microsoft']},
+   {n:'Implement Queue using Stacks',d:'easy',co:['amazon','microsoft']},
+   {n:'Implement Stack using Queues',d:'easy',co:['amazon']},
+   {n:'Maximum Frequency Stack',d:'hard',co:['amazon','google']},
+   {n:'LRU Cache',d:'medium',co:['amazon','google','microsoft']},
+  ]},
+  {title:'Recursive Stack',desc:'Handle top/head element recursively.',problems:[
+   {n:'Sort a Stack using Recursion',d:'medium',co:['amazon']},
+   {n:'Reverse a Stack using Recursion',d:'medium',co:['amazon']},
+   {n:'Insert at Bottom of Stack',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'ll',icon:'🔗',title:'Linked List',desc:'Linear data structure where elements are not stored at contiguous memory locations.',subtopics:[
+  {title:'Basic Operations',desc:'Directly manipulate pointers to insert, delete, traverse, and get length.',problems:[
+   {n:'Reverse Linked List',d:'easy',co:['amazon','microsoft']},
+   {n:'Middle of the Linked List',d:'easy',co:['amazon','microsoft']},
+   {n:'Merge Two Sorted Lists',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Remove Nth Node From End of List',d:'medium',co:['amazon','microsoft']},
+   {n:'Delete Node in a Linked List',d:'medium',co:['amazon']},
+  ]},
+  {title:'Fast and Slow Pointers',desc:'Use two pointers at different speeds to detect cycles, middle node, or duplicates.',problems:[
+   {n:'Linked List Cycle',d:'easy',co:['amazon','microsoft']},
+   {n:'Linked List Cycle II',d:'medium',co:['amazon','microsoft']},
+   {n:'Find the Duplicate Number',d:'medium',co:['amazon','microsoft']},
+   {n:'Happy Number',d:'easy',co:['amazon','google']},
+  ]},
+  {title:'Reversal Pattern',desc:'Reverse entire list, partial list, or groups to reorder nodes.',problems:[
+   {n:'Reverse Linked List',d:'easy',co:['amazon','microsoft']},
+   {n:'Reverse Linked List II',d:'medium',co:['amazon','microsoft']},
+   {n:'Reverse Nodes in k-Group',d:'hard',co:['amazon','microsoft','meta']},
+   {n:'Palindrome Linked List',d:'easy',co:['amazon','microsoft']},
+   {n:'Reorder List',d:'medium',co:['amazon','microsoft']},
+   {n:'Swap Nodes in Pairs',d:'medium',co:['amazon','microsoft']},
+  ]},
+  {title:'Merge / Sort',desc:'Merge sorted lists, sort list using merge sort, or reorder.',problems:[
+   {n:'Merge Two Sorted Lists',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Merge k Sorted Lists',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Sort List',d:'medium',co:['amazon','microsoft']},
+   {n:'Reorder List',d:'medium',co:['amazon','microsoft']},
+   {n:'Remove Duplicates from Sorted List',d:'easy',co:['amazon']},
+  ]},
+  {title:'Linked List + Stack',desc:'Use a stack to handle backward traversal, carry logic, or next greater node.',problems:[
+   {n:'Next Greater Node In Linked List',d:'medium',co:['amazon','google']},
+   {n:'Add Two Numbers',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Add Two Numbers II',d:'medium',co:['amazon','microsoft']},
+   {n:'Remove Zero Sum Consecutive Nodes',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'dll',icon:'↔️',title:'Double Linked List',desc:'Linked List with navigation in both forward and backward directions.',subtopics:[
+  {title:'Basic DLL Operations',desc:'Maintain prev and next pointers carefully; DLL + HashMap for O(1) cache.',problems:[
+   {n:'LRU Cache',d:'medium',co:['amazon','google','microsoft']},
+   {n:'LFU Cache',d:'hard',co:['amazon','google']},
+   {n:'Design Linked List',d:'medium',co:['amazon']},
+   {n:"All O'one Data Structure",d:'hard',co:['google','amazon']},
+   {n:'Insert into a Sorted Circular Linked List',d:'medium',co:['meta']},
+   {n:'Flatten a Multilevel Doubly Linked List',d:'medium',co:['amazon','microsoft']},
+  ]},
+  {title:'Merge / Sort / Reorder',desc:'Use DLL properties to efficiently merge, sort, reorder, or flatten.',problems:[
+   {n:'Sort a Doubly Linked List',d:'medium',co:['amazon']},
+   {n:'Convert BST to Sorted Doubly Linked List',d:'medium',co:['meta','amazon']},
+   {n:'Flatten a Multilevel Doubly Linked List',d:'medium',co:['amazon','microsoft']},
+  ]},
+ ]},
+ {id:'hashmap',icon:'🗺️',title:'HashMap',desc:'Key-value pair data structure for O(1) average time complexity lookups.',subtopics:[
+  {title:'Frequency Map / Counting',desc:'Count elements to find majority, top-k frequent, or sort by frequency.',problems:[
+   {n:'Top K Frequent Elements',d:'medium',co:['amazon','google','microsoft']},
+   {n:'Majority Element',d:'easy',co:['amazon','microsoft']},
+   {n:'Sort Characters By Frequency',d:'medium',co:['amazon']},
+   {n:'Find All Duplicates in an Array',d:'medium',co:['amazon']},
+  ]},
+  {title:'Prefix-Sum with Map',desc:'Track cumulative sums; map stores first occurrence.',problems:[
+   {n:'Subarray Sum Equals K',d:'medium',co:['meta','amazon','google']},
+   {n:'Continuous Subarray Sum',d:'medium',co:['amazon','microsoft']},
+   {n:'Contiguous Array',d:'medium',co:['amazon','meta']},
+   {n:'Longest Well-Performing Interval',d:'medium',co:['amazon']},
+  ]},
+  {title:'Sliding Window + HashMap',desc:'Maintain counts in a moving window.',problems:[
+   {n:'Minimum Window Substring',d:'hard',co:['amazon','microsoft','meta']},
+   {n:'Longest Substring Without Repeating Characters',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Fruit Into Baskets',d:'medium',co:['google','amazon']},
+   {n:'Find All Anagrams in a String',d:'medium',co:['amazon','meta']},
+   {n:'Longest Substring with At Most K Distinct Characters',d:'medium',co:['amazon','google']},
+  ]},
+ ]},
+ {id:'heap',icon:'⛰️',title:'Heap',desc:'Priority Queue data structure for efficient retrieval of highest/lowest priority elements.',subtopics:[
+  {title:'Top-K Elements',desc:'Use min-heap for top-k largest, max-heap for top-k smallest.',problems:[
+   {n:'Kth Largest Element in an Array',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Top K Frequent Elements',d:'medium',co:['amazon','google','microsoft']},
+   {n:'K Closest Points to Origin',d:'medium',co:['amazon','google','meta']},
+   {n:'Sort Characters By Frequency',d:'medium',co:['amazon']},
+   {n:'Kth Largest Element in a Stream',d:'easy',co:['amazon','google']},
+   {n:'Find Median from Data Stream',d:'hard',co:['amazon','google','microsoft']},
+  ]},
+  {title:'Merge K Sorted',desc:'Use min-heap to merge multiple sorted arrays/lists efficiently.',problems:[
+   {n:'Merge k Sorted Lists',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Kth Smallest Element in a Sorted Matrix',d:'medium',co:['amazon','microsoft']},
+   {n:'Find K Pairs with Smallest Sums',d:'medium',co:['amazon']},
+  ]},
+  {title:'Heap with Sliding Window',desc:'Maintain a heap of elements in the window.',problems:[
+   {n:'Sliding Window Maximum',d:'hard',co:['amazon','google','meta']},
+   {n:'Minimum Cost to Connect Sticks',d:'medium',co:['amazon']},
+   {n:'Reorganize String',d:'medium',co:['amazon','google']},
+  ]},
+  {title:'Huffman Pattern',desc:'Repeatedly combine the two smallest elements to minimize the total cost.',problems:[
+   {n:'Minimum Cost to Connect Sticks',d:'medium',co:['amazon']},
+   {n:'Task Scheduler',d:'medium',co:['amazon','google']},
+   {n:'Reorganize String',d:'medium',co:['amazon','google']},
+   {n:'Rearrange String k Distance Apart',d:'hard',co:['google']},
+   {n:'Maximum Frequency Stack',d:'hard',co:['amazon','google']},
+  ]},
+ ]},
+ {id:'recursion',icon:'🔁',title:'Recursion',desc:'Solving problems by breaking them down into smaller, self-similar subproblems.',subtopics:[
+  {title:'Linear Recursion',desc:'Solve problem by reducing to size n-1 → combine results linearly.',problems:[
+   {n:'Reverse String',d:'easy',co:['amazon']},
+   {n:'Power of Two',d:'easy',co:['amazon','google']},
+   {n:'Climbing Stairs',d:'easy',co:['amazon','microsoft']},
+   {n:'Sum of Digits / Digital Root',d:'easy',co:['amazon']},
+  ]},
+  {title:'Divide & Conquer',desc:'Break problem into independent subproblems → solve recursively → combine results.',problems:[
+   {n:'Merge Sort',d:'medium',co:['amazon','microsoft']},
+   {n:'Quick Sort',d:'medium',co:['amazon','microsoft']},
+   {n:'Median of Two Sorted Arrays',d:'hard',co:['amazon','google','meta']},
+   {n:'Maximum Subarray (D&C)',d:'medium',co:['amazon']},
+  ]},
+  {title:'Recursive String Processing',desc:'Recursively process substrings or characters.',problems:[
+   {n:'Generate Parentheses',d:'medium',co:['amazon','google']},
+   {n:'Letter Combinations of a Phone Number',d:'medium',co:['amazon','microsoft']},
+   {n:'Decode Ways',d:'medium',co:['amazon','microsoft']},
+   {n:'Restore IP Addresses',d:'medium',co:['amazon']},
+  ]},
+  {title:'Recursive Stack / Linked List',desc:'Handle top/head element recursively.',problems:[
+   {n:'Sort a Stack using Recursion',d:'medium',co:['amazon']},
+   {n:'Reverse a Linked List using Recursion',d:'easy',co:['amazon','microsoft']},
+   {n:'Flatten a Multilevel Doubly Linked List',d:'medium',co:['amazon','microsoft']},
+  ]},
+ ]},
+ {id:'tree',icon:'🌳',title:'Tree',desc:'Hierarchical data structure with a root value and subtrees of children.',subtopics:[
+  {title:'DFS Traversals',desc:'Standard DFS → used for max depth, path sums, subtree calculations.',problems:[
+   {n:'Maximum Depth of Binary Tree',d:'easy',co:['amazon','google']},
+   {n:'Path Sum',d:'easy',co:['amazon','microsoft']},
+   {n:'Path Sum II',d:'medium',co:['amazon','microsoft']},
+   {n:'Diameter of Binary Tree',d:'easy',co:['amazon','google']},
+   {n:'Binary Tree Maximum Path Sum',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Invert Binary Tree',d:'easy',co:['amazon','google']},
+   {n:'Symmetric Tree',d:'easy',co:['amazon','microsoft']},
+   {n:'Same Tree',d:'easy',co:['amazon']},
+   {n:'Subtree of Another Tree',d:'easy',co:['amazon','microsoft']},
+   {n:'Count Good Nodes in Binary Tree',d:'medium',co:['amazon']},
+   {n:'Balanced Binary Tree',d:'easy',co:['amazon','microsoft']},
+   {n:'Lowest Common Ancestor of a Binary Tree',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Binary Tree Paths',d:'easy',co:['amazon','google']},
+   {n:'Sum Root to Leaf Numbers',d:'medium',co:['amazon','microsoft']},
+   {n:'Flatten Binary Tree to Linked List',d:'medium',co:['amazon','microsoft']},
+  ]},
+  {title:'BFS / Level-Order',desc:'Use queue → traverse level by level.',problems:[
+   {n:'Binary Tree Level Order Traversal',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Average of Levels in Binary Tree',d:'easy',co:['amazon']},
+   {n:'Binary Tree Right Side View',d:'medium',co:['amazon','meta']},
+   {n:'Maximum Width of Binary Tree',d:'medium',co:['amazon','google']},
+   {n:'Zigzag Level Order Traversal',d:'medium',co:['amazon','microsoft','meta']},
+  ]},
+  {title:'Lowest Common Ancestor',desc:'DFS recursion or parent-pointer mapping.',problems:[
+   {n:'Lowest Common Ancestor of a Binary Tree',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Lowest Common Ancestor of Deepest Leaves',d:'medium',co:['amazon']},
+   {n:'Step-By-Step Directions From a Binary Tree Node to Another',d:'medium',co:['amazon']},
+  ]},
+  {title:'Serialization / Construction',desc:'Preorder / level-order encode-decode → reconstruct tree or flatten.',problems:[
+   {n:'Construct Binary Tree from Preorder and Inorder Traversal',d:'medium',co:['amazon','microsoft']},
+   {n:'Construct Binary Tree from Inorder and Postorder Traversal',d:'medium',co:['amazon']},
+   {n:'Serialize and Deserialize Binary Tree',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Flatten Binary Tree to Linked List',d:'medium',co:['amazon','microsoft']},
+   {n:'Populating Next Right Pointers in Each Node',d:'medium',co:['amazon','microsoft']},
+  ]},
+ ]},
+ {id:'bst',icon:'🌲',title:'Binary Search Tree',desc:'Tree data structure where left child < root < right child.',subtopics:[
+  {title:'BST Operations',desc:'Leverage BST property (left < root < right) for search, insertion, deletion, and range queries.',problems:[
+   {n:'Search in a Binary Search Tree',d:'easy',co:['amazon']},
+   {n:'Insert into a Binary Search Tree',d:'medium',co:['amazon','microsoft']},
+   {n:'Delete Node in a BST',d:'medium',co:['amazon','microsoft']},
+   {n:'Validate Binary Search Tree',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Kth Smallest Element in a BST',d:'medium',co:['amazon','microsoft']},
+   {n:'Convert BST to Greater Tree',d:'medium',co:['amazon']},
+   {n:'Recover Binary Search Tree',d:'medium',co:['amazon','microsoft']},
+   {n:'Range Sum of BST',d:'easy',co:['amazon']},
+  ]},
+  {title:'LCA & Range Queries',desc:'Use BST property → traverse from root to find split point.',problems:[
+   {n:'Lowest Common Ancestor of a BST',d:'medium',co:['amazon','microsoft']},
+   {n:'Range Sum of BST',d:'easy',co:['amazon']},
+   {n:'Find Mode in Binary Search Tree',d:'easy',co:['amazon']},
+   {n:'All Elements in Two Binary Search Trees',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'graph',icon:'🕸️',title:'Graph',desc:'Non-linear data structure consisting of nodes and edges.',subtopics:[
+  {title:'BFS (Unweighted Path)',desc:'Standard BFS → track distance/levels → queue-based traversal.',problems:[
+   {n:'Number of Islands',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Rotting Oranges',d:'medium',co:['amazon','google']},
+   {n:'01 Matrix',d:'medium',co:['amazon','google']},
+   {n:'Word Ladder',d:'hard',co:['amazon','microsoft','meta']},
+   {n:'Shortest Path in Binary Matrix',d:'medium',co:['amazon','google']},
+   {n:'Snakes and Ladders',d:'medium',co:['amazon']},
+  ]},
+  {title:'DFS (Connectivity)',desc:'DFS recursion or stack → track visited → identify connected components or detect cycles.',problems:[
+   {n:'Number of Islands',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Clone Graph',d:'medium',co:['amazon','meta']},
+   {n:'Course Schedule',d:'medium',co:['amazon','microsoft']},
+   {n:'Pacific Atlantic Water Flow',d:'medium',co:['amazon','google']},
+   {n:'Surrounded Regions',d:'medium',co:['amazon','microsoft']},
+   {n:'Max Area of Island',d:'medium',co:['amazon','google']},
+   {n:'Number of Connected Components in an Undirected Graph',d:'medium',co:['amazon','linkedin']},
+   {n:'Graph Valid Tree',d:'medium',co:['amazon','linkedin']},
+   {n:'Is Graph Bipartite?',d:'medium',co:['amazon','google']},
+   {n:'Redundant Connection',d:'medium',co:['amazon','google']},
+   {n:'Critical Connections in a Network',d:'hard',co:['amazon']},
+   {n:'Find if Path Exists in Graph',d:'easy',co:['amazon']},
+  ]},
+  {title:'Topological Sort',desc:'DFS postorder or BFS (Kahn\'s algorithm) → order nodes respecting dependencies.',problems:[
+   {n:'Course Schedule',d:'medium',co:['amazon','microsoft']},
+   {n:'Course Schedule II',d:'medium',co:['amazon','microsoft']},
+   {n:'Alien Dictionary',d:'hard',co:['amazon','microsoft','google']},
+   {n:'Minimum Height Trees',d:'medium',co:['amazon','google']},
+   {n:'Largest Color Value in a Directed Graph',d:'hard',co:['google']},
+   {n:'Find All Possible Recipes from Given Supplies',d:'medium',co:['amazon']},
+   {n:'Sort Items by Groups Respecting Dependencies',d:'hard',co:['google']},
+  ]},
+  {title:'MST / Union-Find',desc:'Use Kruskal\'s / Prim\'s or Union-Find.',problems:[
+   {n:'Redundant Connection',d:'medium',co:['amazon','google']},
+   {n:'Min Cost to Connect All Points',d:'medium',co:['amazon','google']},
+   {n:'Accounts Merge',d:'medium',co:['amazon','google']},
+   {n:'Smallest String With Swaps',d:'medium',co:['amazon']},
+   {n:'Find Critical and Pseudo-Critical Edges in MST',d:'hard',co:['google']},
+   {n:'Optimize Water Distribution in a Village',d:'hard',co:['google']},
+   {n:'Number of Islands II',d:'hard',co:['amazon','google']},
+  ]},
+  {title:'Dijkstra (Weighted)',desc:'Use priority queue → relax edges → track shortest distances.',problems:[
+   {n:'Network Delay Time',d:'medium',co:['amazon','microsoft']},
+   {n:'Cheapest Flights Within K Stops',d:'medium',co:['amazon','microsoft']},
+   {n:'Path with Minimum Effort',d:'medium',co:['amazon','google']},
+   {n:'Swim in Rising Water',d:'hard',co:['amazon','google']},
+   {n:'Path with Maximum Probability',d:'medium',co:['amazon']},
+   {n:'Find the City With the Smallest Number of Neighbors',d:'medium',co:['amazon']},
+   {n:'Minimum Cost to Make at Least One Valid Path in a Grid',d:'hard',co:['google']},
+  ]},
+  {title:'Bellman-Ford',desc:'Relax all edges V-1 times → detect negative cycles.',problems:[
+   {n:'Network Delay Time',d:'medium',co:['amazon','microsoft']},
+   {n:'Cheapest Flights Within K Stops',d:'medium',co:['amazon','microsoft']},
+   {n:'Find Negative Cycle in a Graph',d:'hard',co:['google']},
+  ]},
+  {title:'Floyd-Warshall',desc:'DP over adjacency matrix → shortest paths between all pairs of nodes.',problems:[
+   {n:'Find the City With the Smallest Number of Neighbors',d:'medium',co:['amazon']},
+   {n:'Network Delay Time (All Pairs)',d:'medium',co:['amazon']},
+   {n:'Number of Ways to Arrive at Destination',d:'medium',co:['google']},
+  ]},
+ ]},
+ {id:'backtrack',icon:'🔄',title:'Backtracking',desc:'Algorithmic technique for solving problems recursively by trying to build a solution incrementally.',subtopics:[
+  {title:'Choice-Based Backtracking',desc:'Commonly used for combinations, subsets, or permutations.',problems:[
+   {n:'Subsets',d:'medium',co:['amazon','microsoft']},
+   {n:'Subsets II',d:'medium',co:['amazon','microsoft']},
+   {n:'Permutations',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Permutations II',d:'medium',co:['amazon','microsoft']},
+   {n:'Combinations',d:'medium',co:['amazon']},
+   {n:'Combination Sum',d:'medium',co:['amazon','microsoft']},
+   {n:'Combination Sum II',d:'medium',co:['amazon','microsoft']},
+   {n:'Combination Sum III',d:'medium',co:['amazon']},
+   {n:'Letter Combinations of a Phone Number',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Generate Parentheses',d:'medium',co:['amazon','google','microsoft']},
+  ]},
+  {title:'Constraint-Based Backtracking',desc:'At each step, choose whether to include an element.',problems:[
+   {n:'N-Queens',d:'hard',co:['amazon','microsoft']},
+   {n:'Sudoku Solver',d:'hard',co:['amazon','microsoft']},
+   {n:'Word Search',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Remove Invalid Parentheses',d:'hard',co:['amazon','meta']},
+   {n:'Beautiful Arrangement',d:'medium',co:['amazon']},
+  ]},
+  {title:'Grid / Path Backtracking',desc:'Move in grid recursively → explore all valid paths.',problems:[
+   {n:'Word Search',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Word Search II',d:'hard',co:['amazon','microsoft']},
+   {n:'Unique Paths III',d:'hard',co:['google']},
+   {n:'Robot Room Cleaner',d:'hard',co:['amazon','google']},
+   {n:'Rat in a Maze',d:'medium',co:['amazon']},
+  ]},
+  {title:'Decision Tree / Sequence Generation',desc:'Generate sequences or strings recursively.',problems:[
+   {n:'Palindrome Partitioning',d:'medium',co:['amazon','microsoft']},
+   {n:'Restore IP Addresses',d:'medium',co:['amazon','microsoft']},
+   {n:'Expression Add Operators',d:'hard',co:['amazon','meta']},
+   {n:'Gray Code',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'greedy',icon:'💡',title:'Greedy',desc:'Algorithm paradigm that follows the problem solving heuristic of making the locally optimal choice.',subtopics:[
+  {title:'Intervals & Reach',desc:'Sort intervals or extend reach as far as possible from current position.',problems:[
+   {n:'Jump Game',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Jump Game II',d:'medium',co:['amazon','google','microsoft']},
+   {n:'Non-overlapping Intervals',d:'medium',co:['amazon','google']},
+   {n:'Minimum Number of Arrows to Burst Balloons',d:'medium',co:['amazon']},
+   {n:'Merge Intervals',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Insert Interval',d:'medium',co:['amazon','microsoft']},
+   {n:'Meeting Rooms II',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Video Stitching',d:'medium',co:['amazon']},
+   {n:'Minimum Number of Taps to Open to Water a Garden',d:'hard',co:['amazon']},
+   {n:'Minimum Interval to Include Each Query',d:'hard',co:['amazon','google']},
+  ]},
+  {title:'Sorting / Local Choice',desc:'Sort array or select elements → make locally optimal choice.',problems:[
+   {n:'Task Scheduler',d:'medium',co:['amazon','microsoft']},
+   {n:'Reorganize String',d:'medium',co:['amazon','google']},
+   {n:'Assign Cookies',d:'easy',co:['amazon']},
+   {n:'Candy',d:'hard',co:['amazon','microsoft']},
+   {n:'Gas Station',d:'medium',co:['amazon','microsoft']},
+   {n:'Partition Labels',d:'medium',co:['amazon','google']},
+   {n:'Maximum Sum of 3 Non-Overlapping Subarrays',d:'hard',co:['google']},
+   {n:'Boats to Save People',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'dp',icon:'🧮',title:'Dynamic Programming',desc:'Optimization method involving breaking down problems into simpler subproblems and storing their solutions.',subtopics:[
+  {title:'1D / Linear DP',desc:'Track optimal solution using a 1D array.',problems:[
+   {n:'Climbing Stairs',d:'easy',co:['amazon','microsoft']},
+   {n:'House Robber',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'House Robber II',d:'medium',co:['amazon','microsoft']},
+   {n:'Coin Change',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Longest Increasing Subsequence',d:'medium',co:['amazon','microsoft','meta']},
+  ]},
+  {title:'2D / Grid DP',desc:'Use 2D array → track states for row/column.',problems:[
+   {n:'Unique Paths',d:'medium',co:['amazon','microsoft']},
+   {n:'Minimum Path Sum',d:'medium',co:['amazon','google']},
+   {n:'Triangle',d:'medium',co:['amazon']},
+   {n:'Maximal Square',d:'medium',co:['amazon','microsoft']},
+   {n:'Dungeon Game',d:'hard',co:['amazon','microsoft']},
+   {n:'Cherry Pickup',d:'hard',co:['amazon']},
+   {n:'Number of Paths with Max Score',d:'hard',co:['amazon']},
+   {n:'Count Square Submatrices with All Ones',d:'medium',co:['amazon']},
+  ]},
+  {title:'DP on Strings',desc:'Use 2D DP → index i,j represent substrings/subsequences.',problems:[
+   {n:'Longest Common Subsequence',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Edit Distance',d:'hard',co:['amazon','microsoft','meta']},
+   {n:'Longest Palindromic Subsequence',d:'medium',co:['amazon','microsoft']},
+   {n:'Regular Expression Matching',d:'hard',co:['amazon','google','meta']},
+   {n:'Wildcard Matching',d:'hard',co:['amazon','microsoft']},
+   {n:'Distinct Subsequences',d:'hard',co:['amazon']},
+   {n:'Interleaving String',d:'hard',co:['amazon','microsoft']},
+   {n:'Shortest Common Supersequence',d:'hard',co:['amazon']},
+   {n:'Delete Operation for Two Strings',d:'medium',co:['amazon']},
+   {n:'Minimum ASCII Delete Sum for Two Strings',d:'medium',co:['amazon']},
+  ]},
+  {title:'DP on Intervals',desc:'Track optimal solutions for subarrays/intervals.',problems:[
+   {n:'Burst Balloons',d:'hard',co:['amazon','google']},
+   {n:'Strange Printer',d:'hard',co:['google']},
+   {n:'Zuma Game',d:'hard',co:['amazon']},
+   {n:'Minimum Cost to Merge Stones',d:'hard',co:['google']},
+   {n:'Remove Boxes',d:'hard',co:['google','microsoft']},
+   {n:'Predict the Winner',d:'medium',co:['amazon']},
+  ]},
+  {title:'DP on Trees / DAGs',desc:'Recursion + memoization → track states along tree paths.',problems:[
+   {n:'House Robber III',d:'medium',co:['amazon','microsoft']},
+   {n:'Unique Binary Search Trees II',d:'medium',co:['amazon']},
+   {n:'Diameter of Binary Tree',d:'easy',co:['amazon','google']},
+   {n:'Binary Tree Maximum Path Sum',d:'hard',co:['amazon','google','microsoft']},
+   {n:'Distribute Coins in Binary Tree',d:'medium',co:['amazon','google']},
+   {n:'Longest Univalue Path',d:'medium',co:['amazon']},
+  ]},
+  {title:'Knapsack / Subset Sum',desc:'Track states based on weight/value → classic 0-1 / bounded / unbounded variants.',problems:[
+   {n:'Partition Equal Subset Sum',d:'medium',co:['amazon','microsoft']},
+   {n:'Target Sum',d:'medium',co:['amazon','microsoft']},
+   {n:'Coin Change',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Coin Change II',d:'medium',co:['amazon','microsoft']},
+   {n:'Last Stone Weight II',d:'medium',co:['amazon']},
+   {n:'Number of Dice Rolls With Target Sum',d:'medium',co:['amazon']},
+   {n:'Profitable Schemes',d:'hard',co:['google']},
+   {n:'Count of Subsets with Sum',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'trie',icon:'🔠',title:'Trie',desc:'Tree-based data structure used for efficiently storing and retrieving keys in a dataset of strings.',subtopics:[
+  {title:'Basic Trie Operations',desc:'Build Trie → insert words → search full word or prefix efficiently.',problems:[
+   {n:'Implement Trie (Prefix Tree)',d:'medium',co:['amazon','microsoft','google']},
+   {n:'Design Add and Search Words Data Structure',d:'medium',co:['amazon','microsoft']},
+   {n:'Search Suggestions System',d:'medium',co:['amazon']},
+   {n:'Replace Words',d:'medium',co:['amazon']},
+   {n:'Longest Word in Dictionary',d:'medium',co:['amazon','google']},
+  ]},
+  {title:'Word Break / Segmentation',desc:'Use Trie for fast lookup → combine with DP or backtracking.',problems:[
+   {n:'Word Break',d:'medium',co:['amazon','microsoft','meta']},
+   {n:'Word Break II',d:'hard',co:['amazon','microsoft']},
+   {n:'Concatenated Words',d:'hard',co:['amazon','microsoft']},
+   {n:'Palindrome Pairs',d:'hard',co:['amazon','microsoft']},
+  ]},
+  {title:'Bitwise Trie / XOR',desc:'Use Trie for binary representation of numbers.',problems:[
+   {n:'Maximum XOR of Two Numbers in an Array',d:'medium',co:['amazon','google']},
+   {n:'Maximum XOR With an Element From Array',d:'hard',co:['google']},
+   {n:'Sum of XOR of All Pairs',d:'medium',co:['amazon']},
+  ]},
+ ]},
+ {id:'bits',icon:'⚡',title:'Bit Manipulation',desc:'Techniques that perform operations on data at the bit level.',subtopics:[
+  {title:'Basic Bit Operations',desc:'Use XOR / AND / OR / shift operations.',problems:[
+   {n:'Single Number',d:'easy',co:['amazon','microsoft']},
+   {n:'Single Number II',d:'medium',co:['amazon','microsoft']},
+   {n:'Number of 1 Bits',d:'easy',co:['amazon','microsoft']},
+   {n:'Counting Bits',d:'easy',co:['amazon','microsoft']},
+   {n:'Reverse Bits',d:'easy',co:['amazon','microsoft']},
+   {n:'Missing Number',d:'easy',co:['amazon','microsoft','meta']},
+   {n:'Find the Difference',d:'easy',co:['amazon']},
+   {n:'XOR Queries of a Subarray',d:'medium',co:['amazon']},
+   {n:'Sum of Two Integers',d:'medium',co:['amazon','microsoft']},
+  ]},
+  {title:'Subsets / Bitmask',desc:'Iterate through all subsets using bits.',problems:[
+   {n:'Subsets',d:'medium',co:['amazon','microsoft']},
+   {n:'Find the Longest Substring Containing Vowels in Even Counts',d:'medium',co:['amazon']},
+   {n:'Count Triplets That Can Form Two Arrays of Equal XOR',d:'medium',co:['amazon']},
+  ]},
+  {title:'Advanced XOR',desc:'Use XOR properties → maximize/minimize XOR over array/subarray or ranges.',problems:[
+   {n:'Maximum XOR of Two Numbers in an Array',d:'medium',co:['amazon','google']},
+   {n:'Minimum XOR Sum of Two Arrays',d:'hard',co:['google']},
+   {n:'Find XOR of Numbers Which Appear Twice',d:'easy',co:['amazon']},
+   {n:'XOR Queries of a Subarray',d:'medium',co:['amazon']},
+  ]},
+ ]},
+];
+
+/* ── LAST MINUTE 100 DATA ── */
+const LM_DATA=[
+ {id:'lm-array',icon:'🗃️',title:'Array',problems:[
+  {n:'Two Sum',d:'easy',co:['amazon','google','meta']},
+  {n:'Best Time to Buy and Sell Stock',d:'easy',co:['amazon','microsoft','meta']},
+  {n:'Maximum Subarray',d:'medium',co:['amazon','microsoft','google']},
+  {n:'Product of Array Except Self',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Container With Most Water',d:'medium',co:['amazon','apple','deshaw']},
+  {n:'Trapping Rain Water',d:'hard',co:['google','goldman','sumo']},
+  {n:'3Sum',d:'medium',co:['meta','microsoft','morgan']},
+ ]},
+ {id:'lm-strings',icon:'🔤',title:'Strings',problems:[
+  {n:'Valid Palindrome',d:'easy',co:['microsoft','amazon']},
+  {n:'Longest Substring Without Repeating Characters',d:'medium',co:['amazon','microsoft','google']},
+  {n:'Minimum Window Substring',d:'hard',co:['amazon','microsoft','meta']},
+  {n:'Longest Palindromic Substring',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Group Anagrams',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Valid Anagram',d:'easy',co:['amazon','microsoft']},
+ ]},
+ {id:'lm-bs',icon:'🔍',title:'Binary search',problems:[
+  {n:'Binary Search',d:'easy',co:['amazon','google']},
+  {n:'Search in Rotated Sorted Array',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Find Minimum in Rotated Sorted Array',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Median of Two Sorted Arrays',d:'hard',co:['amazon','google','meta']},
+  {n:'Koko Eating Bananas',d:'medium',co:['amazon','google']},
+  {n:'Capacity To Ship Packages Within D Days',d:'medium',co:['amazon','microsoft']},
+ ]},
+ {id:'lm-stack',icon:'📚',title:'Stack',problems:[
+  {n:'Valid Parentheses',d:'easy',co:['amazon','microsoft','meta']},
+  {n:'Min Stack',d:'medium',co:['amazon','microsoft']},
+  {n:'Daily Temperatures',d:'medium',co:['amazon','google']},
+  {n:'Evaluate Reverse Polish Notation',d:'medium',co:['amazon','google']},
+  {n:'Largest Rectangle in Histogram',d:'hard',co:['amazon','google','microsoft']},
+  {n:'Decode String',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Next Greater Element I',d:'easy',co:['amazon']},
+  {n:'Asteroid Collision',d:'medium',co:['amazon','google']},
+ ]},
+ {id:'lm-ll',icon:'🔗',title:'Linked list',problems:[
+  {n:'Reverse Linked List',d:'easy',co:['amazon','microsoft']},
+  {n:'Merge Two Sorted Lists',d:'easy',co:['amazon','microsoft','meta']},
+  {n:'Linked List Cycle',d:'easy',co:['amazon','microsoft']},
+  {n:'Remove Nth Node From End of List',d:'medium',co:['amazon','microsoft']},
+  {n:'Merge k Sorted Lists',d:'hard',co:['amazon','google','microsoft']},
+  {n:'Reorder List',d:'medium',co:['amazon','microsoft']},
+ ]},
+ {id:'lm-dll',icon:'↔️',title:'Double linked list',problems:[
+  {n:'LRU Cache',d:'medium',co:['amazon','google','microsoft']},
+  {n:'LFU Cache',d:'hard',co:['amazon','google']},
+  {n:'Design Linked List',d:'medium',co:['amazon']},
+ ]},
+ {id:'lm-hm',icon:'🗺️',title:'Hashmap',problems:[
+  {n:'Two Sum',d:'easy',co:['amazon','google','meta']},
+  {n:'Top K Frequent Elements',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Subarray Sum Equals K',d:'medium',co:['meta','amazon','google']},
+  {n:'Longest Consecutive Sequence',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Group Anagrams',d:'medium',co:['amazon','google','microsoft']},
+ ]},
+ {id:'lm-heap',icon:'⛰️',title:'Heap',problems:[
+  {n:'Kth Largest Element in an Array',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Top K Frequent Elements',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Find Median from Data Stream',d:'hard',co:['amazon','google','microsoft']},
+  {n:'K Closest Points to Origin',d:'medium',co:['amazon','google','meta']},
+  {n:'Task Scheduler',d:'medium',co:['amazon','microsoft']},
+  {n:'Merge k Sorted Lists',d:'hard',co:['amazon','google','microsoft']},
+  {n:'Reorganize String',d:'medium',co:['amazon','google']},
+  {n:'Kth Largest Element in a Stream',d:'easy',co:['amazon','google']},
+  {n:'Sort Characters By Frequency',d:'medium',co:['amazon']},
+  {n:'Maximum Frequency Stack',d:'hard',co:['amazon','google']},
+  {n:'Sliding Window Maximum',d:'hard',co:['amazon','google','meta']},
+ ]},
+ {id:'lm-bt',icon:'🔄',title:'Backtracking',problems:[
+  {n:'Subsets',d:'medium',co:['amazon','microsoft']},
+  {n:'Permutations',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Combination Sum',d:'medium',co:['amazon','microsoft']},
+  {n:'Generate Parentheses',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Word Search',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'N-Queens',d:'hard',co:['amazon','microsoft']},
+ ]},
+ {id:'lm-tree',icon:'🌳',title:'Tree',problems:[
+  {n:'Maximum Depth of Binary Tree',d:'easy',co:['amazon','google']},
+  {n:'Invert Binary Tree',d:'easy',co:['amazon','google']},
+  {n:'Lowest Common Ancestor of a Binary Tree',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Binary Tree Level Order Traversal',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Validate Binary Search Tree',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Serialize and Deserialize Binary Tree',d:'hard',co:['amazon','google','microsoft']},
+  {n:'Binary Tree Maximum Path Sum',d:'hard',co:['amazon','google','microsoft']},
+  {n:'Kth Smallest Element in a BST',d:'medium',co:['amazon','microsoft']},
+  {n:'Diameter of Binary Tree',d:'easy',co:['amazon','google']},
+  {n:'Balanced Binary Tree',d:'easy',co:['amazon','microsoft']},
+  {n:'Binary Tree Right Side View',d:'medium',co:['amazon','meta']},
+ ]},
+ {id:'lm-graph',icon:'🕸️',title:'Graph',problems:[
+  {n:'Number of Islands',d:'medium',co:['amazon','microsoft','google']},
+  {n:'Clone Graph',d:'medium',co:['amazon','meta']},
+  {n:'Course Schedule',d:'medium',co:['amazon','microsoft']},
+  {n:'Pacific Atlantic Water Flow',d:'medium',co:['amazon','google']},
+  {n:'Rotting Oranges',d:'medium',co:['amazon','google']},
+  {n:'Word Ladder',d:'hard',co:['amazon','microsoft','meta']},
+  {n:'Accounts Merge',d:'medium',co:['amazon','google']},
+  {n:'Find if Path Exists in Graph',d:'easy',co:['amazon']},
+  {n:'Min Cost to Connect All Points',d:'medium',co:['amazon','google']},
+ ]},
+ {id:'lm-greedy',icon:'💡',title:'Greedy',problems:[
+  {n:'Jump Game',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Jump Game II',d:'medium',co:['amazon','google','microsoft']},
+  {n:'Gas Station',d:'medium',co:['amazon','microsoft']},
+  {n:'Merge Intervals',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Partition Labels',d:'medium',co:['amazon','google']},
+ ]},
+ {id:'lm-dp',icon:'🧮',title:'Dynamic programming (dp)',problems:[
+  {n:'Climbing Stairs',d:'easy',co:['amazon','microsoft']},
+  {n:'House Robber',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Coin Change',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Longest Increasing Subsequence',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Longest Common Subsequence',d:'medium',co:['amazon','microsoft','google']},
+  {n:'Word Break',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Unique Paths',d:'medium',co:['amazon','microsoft']},
+  {n:'Decode Ways',d:'medium',co:['amazon','microsoft']},
+  {n:'Maximum Product Subarray',d:'medium',co:['amazon','microsoft']},
+  {n:'Partition Equal Subset Sum',d:'medium',co:['amazon','microsoft']},
+  {n:'Edit Distance',d:'hard',co:['amazon','microsoft','meta']},
+  {n:'Regular Expression Matching',d:'hard',co:['amazon','google','meta']},
+  {n:'Burst Balloons',d:'hard',co:['amazon','google']},
+ ]},
+ {id:'lm-trie',icon:'🔠',title:'Trie',problems:[
+  {n:'Implement Trie (Prefix Tree)',d:'medium',co:['amazon','microsoft','google']},
+  {n:'Word Break',d:'medium',co:['amazon','microsoft','meta']},
+  {n:'Design Add and Search Words Data Structure',d:'medium',co:['amazon','microsoft']},
+ ]},
+ {id:'lm-bits',icon:'⚡',title:'Bit manipulation',problems:[
+  {n:'Single Number',d:'easy',co:['amazon','microsoft']},
+  {n:'Number of 1 Bits',d:'easy',co:['amazon','microsoft']},
+  {n:'Counting Bits',d:'easy',co:['amazon','microsoft']},
+  {n:'Reverse Bits',d:'easy',co:['amazon','microsoft']},
+  {n:'Missing Number',d:'easy',co:['amazon','microsoft','meta']},
+  {n:'Sum of Two Integers',d:'medium',co:['amazon','microsoft']},
+  {n:'Single Number II',d:'medium',co:['amazon','microsoft']},
+  {n:'Maximum XOR of Two Numbers in an Array',d:'medium',co:['amazon','google']},
+ ]},
+];
+
+/* ── STATE ── */
+let solved    = JSON.parse(localStorage.getItem('rb_s')||'{}');
+let bookmarks = JSON.parse(localStorage.getItem('rb_b')||'{}');
+let currentSheet = 'pattern';
+
+function K(ns,name){ return `${ns}||${name.replace(/[^a-zA-Z0-9]/g,'_')}`; }
+
+function coHTML(ids){
+  return ids.slice(0,3).map((id,i)=>{
+    const c=CO[id]; if(!c) return '';
+    const sep=i>0?'<span class="cosep">·</span>':'';
+    return `${sep}<span class="cot"><span class="col" style="background:${c.c}">${(c.l||c.n[0]).substring(0,2)}</span><span>${c.n}</span></span>`;
+  }).join('');
+}
+
+function probRow(ns, p){
+  const k=K(ns,p.n);
+  const isSol=!!solved[k], isBk=!!bookmarks[k];
+  return `<div class="pr" data-key="${k}" data-diff="${p.d}" data-name="${p.n.toLowerCase()}">
+    <div class="cb${isSol?' chk':''}" onclick="toggleSol('${k}')"></div>
+    <div class="pi">
+      <div class="pn${isSol?' sol':''}">${p.n}</div>
+      <div class="pcos">${coHTML(p.co)}</div>
+    </div>
+    <span class="db d${p.d[0]}">${p.d.charAt(0).toUpperCase()+p.d.slice(1)}</span>
+    <div class="acts">
+      <a href="#" class="ab agfg" title="GeeksforGeeks" onclick="return false">${I_GFG}</a>
+      <a href="#" class="ab ayt" title="YouTube Solution" onclick="return false">${I_YT}</a>
+      <a href="#" class="ab" title="Notes" onclick="return false">${I_NOTE}</a>
+      <a href="#" class="ab alc" title="LeetCode" onclick="return false">${I_LC}</a>
+      <button class="ab abk${isBk?' bked':''}" onclick="toggleBk('${k}',this)" title="Bookmark">${isBk?I_BKF:I_BK}</button>
+    </div>
+  </div>`;
+}
+
+/* ══ BUILD PATTERN-WISE ══ */
+function buildPW(){
+  currentSheet='pattern';
+  document.getElementById('motiv-banner').style.display='none';
+
+  const tf=document.getElementById('topicFilter');
+  while(tf.options.length>1) tf.remove(1);
+  PW_DATA.forEach(t=>{
+    const o=document.createElement('option');
+    o.value=t.id; o.textContent=t.title; tf.appendChild(o);
+  });
+
+  const wrap=document.getElementById('sw');
+  wrap.innerHTML='<div style="font-family:\'Space Mono\',monospace;font-size:13px;font-weight:700;color:var(--text);margin-bottom:16px"># Pattern Wise Sheet</div>';
+
+  PW_DATA.forEach(topic=>{
+    let tTot=0,tDone=0;
+    topic.subtopics.forEach(s=>s.problems.forEach((p)=>{
+      tTot++; if(solved[K(topic.id+s.title,p.n)]) tDone++;
+    }));
+    const tPct=tTot?(tDone/tTot*100).toFixed(0):0;
+    const ts=document.createElement('div');
+    ts.className='ts'; ts.id='T_'+topic.id;
+    ts.innerHTML=`
+      <div class="th" onclick="toggleT(this)">
+        <div class="t-ico">${topic.icon}</div>
+        <div class="t-info">
+          <div class="t-title">## ${topic.title}</div>
+          <div class="t-desc">${topic.desc}</div>
+        </div>
+        <div class="t-r">
+          <div class="t-prog">
+            <span class="t-prog-txt" id="tp_${topic.id}">${tDone}/${tTot}</span>
+            <div class="t-pbar"><div class="t-pfill" id="tb_${topic.id}" style="width:${tPct}%"></div></div>
+          </div>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="stw" id="stw_${topic.id}"></div>`;
+    wrap.appendChild(ts);
+    const stw=ts.querySelector('.stw');
+    topic.subtopics.forEach(sub=>{
+      let sTot=sub.problems.length,sDone=0;
+      sub.problems.forEach(p=>{ if(solved[K(topic.id+sub.title,p.n)]) sDone++; });
+      const sPct=sTot?(sDone/sTot*100).toFixed(0):0;
+      const sid=`S_${topic.id}_${sub.title.replace(/\W+/g,'_')}`;
+      const sr=document.createElement('div');
+      sr.className='sr'; sr.id=sid;
+      sr.innerHTML=`
+        <div class="sh" onclick="toggleS(this.closest('.sr'))">
+          <div class="s-chev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg></div>
+          <div class="s-info">
+            <div class="s-title">${sub.title}</div>
+            <div class="s-desc">${sub.desc}</div>
+          </div>
+          <div class="s-r">
+            <span class="s-ptxt" id="sp_${sid}">${sDone}/${sTot}</span>
+            <div class="s-pbar"><div class="s-pfill" id="sb_${sid}" style="width:${sPct}%"></div></div>
+          </div>
+        </div>
+        <div class="pc">${sub.problems.map(p=>probRow(topic.id+sub.title,p)).join('')}</div>`;
+      stw.appendChild(sr);
+    });
+  });
+  updateStats('pw');
+}
+
+/* ══ BUILD LAST MINUTE 100 ══ */
+function buildLM(){
+  currentSheet='lastminute';
+  document.getElementById('motiv-banner').style.display='flex';
+
+  const tf=document.getElementById('topicFilter');
+  while(tf.options.length>1) tf.remove(1);
+  LM_DATA.forEach(t=>{
+    const o=document.createElement('option');
+    o.value=t.id; o.textContent=t.title; tf.appendChild(o);
+  });
+
+  const wrap=document.getElementById('sw');
+  wrap.innerHTML=`
+    <div class="lm-header">
+      <h2>Last Minute 100</h2>
+      <p>Essential 100 problems for last-minute interview preparation</p>
+    </div>`;
+
+  LM_DATA.forEach(topic=>{
+    let tTot=topic.problems.length, tDone=0;
+    topic.problems.forEach(p=>{ if(solved[K('lm_'+topic.id,p.n)]) tDone++; });
+    const tPct=tTot?(tDone/tTot*100).toFixed(0):0;
+
+    const lmt=document.createElement('div');
+    lmt.className='lm-topic'; lmt.id='T_'+topic.id;
+    lmt.innerHTML=`
+      <div class="lm-th" onclick="toggleLM(this)">
+        <div class="t-ico">${topic.icon}</div>
+        <div class="t-info">
+          <div class="t-title">${topic.title}</div>
+          <div class="t-desc">Master these high-frequency interview questions</div>
+        </div>
+        <div class="t-r">
+          <div class="t-prog">
+            <span class="t-prog-txt" id="tp_${topic.id}">${tDone}/${tTot}</span>
+            <div class="t-pbar"><div class="t-pfill" id="tb_${topic.id}" style="width:${tPct}%"></div></div>
+          </div>
+          <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="lm-body">
+        ${topic.problems.map(p=>probRow('lm_'+topic.id,p)).join('')}
+      </div>`;
+    wrap.appendChild(lmt);
+  });
+  updateStats('lm');
+}
+
+/* ══ TOGGLES ══ */
+function toggleT(hdr){
+  const ts=hdr.closest('.ts');
+  ts.classList.toggle('open');
+  hdr.classList.toggle('open');
+  const sw=document.getElementById('stw_'+ts.id.replace('T_',''));
+  if(sw) sw.style.display=ts.classList.contains('open')?'block':'none';
+}
+function toggleS(row){ row.classList.toggle('open'); }
+function toggleLM(hdr){
+  const lmt=hdr.closest('.lm-topic');
+  lmt.classList.toggle('open');
+  hdr.classList.toggle('open');
+}
+
+/* ══ SOLVE / BOOKMARK ══ */
+function toggleSol(k){
+  solved[k]=!solved[k];
+  localStorage.setItem('rb_s',JSON.stringify(solved));
+  document.querySelectorAll(`[data-key="${k}"] .cb`).forEach(e=>e.classList.toggle('chk',!!solved[k]));
+  document.querySelectorAll(`[data-key="${k}"] .pn`).forEach(e=>e.classList.toggle('sol',!!solved[k]));
+  refreshPills();
+  updateStats(currentSheet);
+}
+function toggleBk(k,btn){
+  bookmarks[k]=!bookmarks[k];
+  localStorage.setItem('rb_b',JSON.stringify(bookmarks));
+  btn.classList.toggle('bked',!!bookmarks[k]);
+  btn.innerHTML=bookmarks[k]?I_BKF:I_BK;
+  updateStats(currentSheet);
+}
+
+/* ══ STATS ══ */
+function getActiveData(){ return currentSheet==='lastminute' ? LM_DATA : PW_DATA; }
+function getNS(sheet, topicId, subTitle){ return sheet==='lastminute' ? 'lm_'+topicId : topicId+subTitle; }
+
+function refreshPills(){
+  if(currentSheet==='lastminute'){
+    LM_DATA.forEach(t=>{
+      let done=t.problems.filter(p=>solved[K('lm_'+t.id,p.n)]).length;
+      const tp=document.getElementById('tp_'+t.id);
+      const tb=document.getElementById('tb_'+t.id);
+      if(tp) tp.textContent=`${done}/${t.problems.length}`;
+      if(tb) tb.style.width=(t.problems.length?(done/t.problems.length*100):0)+'%';
+    });
+  } else {
+    PW_DATA.forEach(t=>{
+      let tTot=0,tDone=0;
+      t.subtopics.forEach(s=>{
+        let sTot=s.problems.length,sDone=0;
+        s.problems.forEach(p=>{ const k=K(t.id+s.title,p.n); tTot++; if(solved[k]){tDone++;sDone++;} });
+        const sid=`S_${t.id}_${s.title.replace(/\W+/g,'_')}`;
+        const sp=document.getElementById('sp_'+sid);
+        const sb=document.getElementById('sb_'+sid);
+        if(sp) sp.textContent=`${sDone}/${sTot}`;
+        if(sb) sb.style.width=(sTot?(sDone/sTot*100):0)+'%';
+      });
+      const tp=document.getElementById('tp_'+t.id);
+      const tb=document.getElementById('tb_'+t.id);
+      if(tp) tp.textContent=`${tDone}/${tTot}`;
+      if(tb) tb.style.width=(tTot?(tDone/tTot*100):0)+'%';
+    });
+  }
+}
+
+function updateStats(sheet){
+  let tot=0,sol=0,eT=0,mT=0,hT=0,eS=0,mS=0,hS=0,bkC=0;
+  const activeData = sheet==='lastminute' ? LM_DATA : PW_DATA;
+  if(sheet==='lastminute'){
+    LM_DATA.forEach(t=>t.problems.forEach(p=>{
+      const k=K('lm_'+t.id,p.n); tot++;
+      if(bookmarks[k]) bkC++;
+      if(p.d==='easy'){eT++;if(solved[k]){sol++;eS++;}}
+      else if(p.d==='medium'){mT++;if(solved[k]){sol++;mS++;}}
+      else{hT++;if(solved[k]){sol++;hS++;}}
+    }));
+  } else {
+    PW_DATA.forEach(t=>t.subtopics.forEach(s=>s.problems.forEach(p=>{
+      const k=K(t.id+s.title,p.n); tot++;
+      if(bookmarks[k]) bkC++;
+      if(p.d==='easy'){eT++;if(solved[k]){sol++;eS++;}}
+      else if(p.d==='medium'){mT++;if(solved[k]){sol++;mS++;}}
+      else{hT++;if(solved[k]){sol++;hS++;}}
+    })));
+  }
+  const pct=tot?(sol/tot*100).toFixed(1):0;
+  document.getElementById('ov-s').textContent=sol;
+  document.getElementById('ov-t').textContent=tot;
+  document.getElementById('ov-bar').style.width=pct+'%';
+  document.getElementById('ov-pct').textContent=pct+'%';
+  document.getElementById('ov-easy').textContent=eS;
+  document.getElementById('ov-easy-sub').textContent='/ '+eT;
+  document.getElementById('ov-med').textContent=mS;
+  document.getElementById('ov-med-sub').textContent='/ '+mT;
+  document.getElementById('ov-hard').textContent=hS;
+  document.getElementById('ov-hard-sub').textContent='/ '+hT;
+  document.getElementById('ov-bk').textContent=bkC;
+  document.getElementById('ov-streak').textContent=sol>0?Math.min(sol,7):0;
+  document.getElementById('hdr-s').textContent=sol;
+  document.getElementById('hdr-t').textContent=tot;
+  // motivation
+  if(sheet==='lastminute'){
+    const pctN=parseFloat(pct);
+    let msg='Keep pushing, you\'re building mastery one problem at a time!';
+    if(pctN>=80) msg='🎉 Outstanding! You\'re nearly interview-ready!';
+    else if(pctN>=50) msg='💪 Great progress! Over halfway there, keep going!';
+    else if(pctN>=20) msg='🚀 Good momentum! Keep the streak alive!';
+    document.getElementById('motiv-title').textContent=msg;
+  }
+}
+
+function applyFilters(){
+  const q=document.getElementById('searchInput').value.toLowerCase().trim();
+  const diff=document.getElementById('diffFilter').value;
+  document.querySelectorAll('.pr').forEach(row=>{
+    const mq=!q||row.dataset.name.includes(q);
+    const md=!diff||row.dataset.diff===diff;
+    row.style.display=mq&&md?'flex':'none';
+    if((q||diff)&&mq&&md){
+      // auto-open parents
+      const sr=row.closest('.sr');
+      const ts=row.closest('.ts');
+      const lmt=row.closest('.lm-topic');
+      if(sr&&!sr.classList.contains('open')) sr.classList.add('open');
+      if(ts&&!ts.classList.contains('open')){
+        ts.classList.add('open');
+        const hdr=ts.querySelector('.th');
+        if(hdr) hdr.classList.add('open');
+        const id=ts.id.replace('T_','');
+        const stw=document.getElementById('stw_'+id);
+        if(stw) stw.style.display='block';
+      }
+      if(lmt&&!lmt.classList.contains('open')){
+        lmt.classList.add('open');
+        const hdr=lmt.querySelector('.lm-th');
+        if(hdr) hdr.classList.add('open');
+      }
+    }
+  });
+}
+
+function jumpTopic(){
+  const val=document.getElementById('topicFilter').value;
+  if(!val) return;
+  const el=document.getElementById('T_'+val);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  if(!el.classList.contains('open')){
+    // open it
+    const hdr=el.querySelector('.th,.lm-th');
+    if(hdr) hdr.click();
+  }
+}
+
+function switchSheet(type,btn){
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  if(type==='lastminute') buildLM();
+  else buildPW();
+}
+
+/* INIT */
+buildPW();
+</script>
+</body>
+</html>
